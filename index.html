@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI field guide • 01 • What would prove it?</title>
+<style>
+:root{--paper:#fffefa;--ink:#162f32;--green:#006454;--pale:#e8f4ef;--rule:#cbd9d4;--muted:#425b59;--warm:#fdf3dc;--rust:#92450d}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f2f3ee;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5}main{max-width:964px;margin:0 auto;padding:0 16px 45px}
+header{background:var(--ink);color:#f9fcf9}nav{max-width:934px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:17px 22px;margin:auto;font-size:.9rem}nav a{color:#e4f7ee;text-decoration:none}nav a:hover{text-decoration:underline}nav b{margin-right:auto;font-size:.84rem;letter-spacing:1.8px}
+section{margin-top:20px;padding:36px 48px;background:var(--paper);border:1px solid #dce1dc;scroll-margin-top:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.kicker,.number,th,.index{font:700 .78rem/1.45 Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--green)}
+.index{color:var(--muted);font-weight:400}.kicker{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.08;margin:.25em 0 .36em;font-weight:400}h1{font-size:clamp(2.3rem,6vw,3.9rem)}h2{font-size:clamp(2rem,4vw,2.65rem)}h3{font-size:1.11rem;line-height:1.3;margin:1.45em 0 .45em}p{margin:.45rem 0 .85rem}.lead{font-size:1.13rem;max-width:70ch;color:var(--muted)}a{color:var(--green);text-underline-offset:3px}a:hover{color:#ae5011}b,strong{font-weight:650}small,.note,footer{font-size:.89rem;color:var(--muted)}table{border-collapse:collapse;width:100%;margin:14px 0}th{text-align:left;color:var(--muted);border-bottom:1.5px solid var(--green)}th,td{padding:10px 12px;vertical-align:top}td{border-bottom:1px solid var(--rule);font-size:.96em}td:first-child{font-weight:650}.road td:first-child{width:23%}.road td:nth-child(2){width:39%}.number{margin-right:.6rem}tr.now{background:var(--pale)}.box,.question,pre{padding:16px 20px;margin:14px 0;background:var(--pale);border-left:3px solid var(--green)}.question{background:var(--warm);border-left-color:var(--rust)}.question b{color:var(--rust)}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font:.93rem/1.6 Consolas,monospace}details{margin-top:14px;border-top:1px solid var(--rule)}summary{cursor:pointer;padding:12px 2px 6px;font-weight:650;color:var(--green)}button{cursor:pointer;color:white;background:var(--green);border:1px solid var(--green);font:600 .92rem/1.3 "Segoe UI",sans-serif;padding:9px 16px;border-radius:5px}button.alt{background:transparent;color:var(--green)}button:hover{background:#153e39;color:white}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b65b15;outline-offset:2px}
+ol,ul{padding-left:1.4rem}li{margin:.36rem 0}li::marker{color:var(--green);font-weight:bold}form{margin:20px 0}.grid,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.metrics{grid-template-columns:repeat(4,1fr);margin:.7rem 0}label{display:block;font-size:.92rem;font-weight:650;min-width:0}input,textarea,select{display:block;width:100%;min-width:0;margin:5px 0 8px;border:1px solid #95aaa5;border-radius:4px;background:#fff;color:var(--ink);font:400 .96rem/1.42 "Segoe UI",sans-serif;padding:10px;resize:vertical}textarea{min-height:72px}::placeholder{color:#647574;opacity:1}.answers input,.answers select{margin:0}.answers td{padding:6px}.answers td:first-child{vertical-align:middle;width:4rem}.answers td:nth-child(2){width:28%}.answers input,.answers select{padding:7px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}#status{min-height:1.5em;color:var(--green);font-size:.9rem}footer{margin:20px 0 0;text-align:center}.compact{font-size:.95rem}.sources li{margin:.5em 0}code{font: .96em Consolas,monospace;color:#154d43}.printline{display:none}.review{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
+@media screen and (max-width:720px){main{padding:0 8px 20px}section{padding:23px 16px;margin-top:10px}nav{gap:9px 15px;padding:14px 16px}nav b{width:100%}th,td{padding:8px 5px}th{font-size:.69rem;letter-spacing:.35px}td{font-size:.9rem}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.road tr,.compare tr{display:block;padding:10px 6px;border-bottom:1px solid var(--rule)}.road thead,.compare thead{display:none}.road td,.compare td{display:block;width:100%!important;padding:2px 6px;border:0}.road td:first-child,.compare td:first-child{color:var(--green);font-size:1rem}.road td:last-child:before{content:"Proof · ";font-weight:650}.compare td:last-child:before{content:"Upgrade · ";font-weight:650}pre,.question,.box{padding:13px}.answers td{padding:5px 2px}.answers td:first-child{width:2.45rem}.answers td:nth-child(2){width:34%}.answers select,.answers input{font-size:.89rem;padding:7px 3px}}
+@page{size:A4;margin:15mm 15mm 14mm}
+@media print{html,body{background:#fff;font-size:10.4pt;line-height:1.36;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{margin:0;padding:0;max-width:none}header,button,footer,#status,.screen,.actions,summary{display:none!important}section{border:none;break-before:page;margin:0;padding:0}section:first-child{break-before:auto}h1{font-size:32pt}h2{font-size:24pt}h3{margin-top:13pt}pre{font-size:9.6pt;line-height:1.45}p{margin:5pt 0 7pt}td,th{padding:6pt 7pt}.printline{display:block}details{border:0;margin-top:6pt}tr,.box,pre,.question,li{break-inside:avoid}input,select,textarea{padding:4pt;margin:3pt 0}textarea{min-height:35pt}form{margin:8pt 0}#lesson{font-size:9.7pt;line-height:1.27}#lesson h3{margin:8pt 0 3pt}#lesson pre,#lesson .question{margin:6pt 0;padding:7pt 10pt;font-size:9.1pt}#lesson table{margin:6pt 0}#lesson th,#lesson td{padding:3pt 6pt}#lesson li{margin:2pt 0}#lesson ol{margin:5pt 0}#lesson p{margin:4pt 0}#worksheet .review{margin-top:6pt;padding-top:6pt}#worksheet textarea{height:35pt}#worksheet .grid{gap:4pt 9pt}#worksheet td{padding:3pt}#worksheet .metrics{margin:5pt 0}#worksheet form{margin:5pt 0}#research{font-size:9.2pt}#research h3{margin-top:8pt}#research li{margin:3pt 0}.road tr,.compare tr{display:table-row}.road thead,.compare thead{display:table-header-group}.road td,.compare td{display:table-cell;width:auto!important}.road td:first-child{width:23%!important}.road td:last-child:before,.compare td:last-child:before{content:none}.grid{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><nav aria-label="Field guide"><b>AI FIELD GUIDE &nbsp; / &nbsp; 01</b><a href="#map">Roadmap</a><a href="#brief">Task brief</a><a href="#lesson">Lesson 1</a><a href="#worksheet">Worksheet</a><a href="#research">Research</a></nav></header>
+<main>
+<section id="map">
+<div class="row"><span class="kicker">QA • Automation • LLM evaluation</span><span class="index">12 DEC 2026 &nbsp; / &nbsp; 01</span></div>
+<h1>What would prove it?</h1>
+<p class="lead">Find evidence that could change your decision. Defend it without the chat.</p>
+<table class="road"><thead><tr><th>Stage</th><th>What you’ll learn</th><th>Proof you can do it</th></tr></thead><tbody>
+<tr class="now"><td><span class="number">01</span>Frame</td><td>Turn a vague request into a testable decision.</td><td>A rule, a counterexample and one decisive unknown.</td></tr>
+<tr><td><span class="number">02</span>Choose</td><td>Decide what needs a human, docs, chat, a script or an agent.</td><td>Justify your choice and the cheapest credible alternative.</td></tr>
+<tr><td><span class="number">03</span>Brief</td><td>Supply the smallest useful context, constraints and examples.</td><td>A teammate can reproduce your expected result from the brief.</td></tr>
+<tr><td><span class="number">04</span>Pilot</td><td>Estimate time and usage. Test the riskiest assumption first.</td><td>Mini-project 1. Pilot a ticket check and decide whether to continue, revise or stop.</td></tr>
+<tr><td><span class="number">05</span>Debug</td><td>Separate a product defect from a faulty test or bad data.</td><td>Run one check for which two explanations predict different results.</td></tr>
+<tr><td><span class="number">06</span>Evaluate</td><td>Combine deterministic checks with human scoring for ambiguous cases.</td><td>Catch a false pass and a false failure on fresh, labelled cases.</td></tr>
+<tr><td><span class="number">07</span>Automate</td><td>Make a verified check repeatable and maintainable.</td><td>Mini-project 2. A teammate reruns your regression suite and catches a seeded defect.</td></tr>
+<tr><td><span class="number">08</span>Lead</td><td>Take “reduce onboarding delays” from discovery to a working product change.</td><td>Capstone. Compare with baseline, demo a verified prototype, and explain cost, limits and rollout to engineering and business.</td></tr>
+</tbody></table>
+<div class="box"><b>Recall exercise</b> &nbsp; In 90 seconds, recall your last decision, the evidence and what would change your mind. Repeat a week later on an unfamiliar problem.</div>
+<p class="note">Advance after your attempt passes review.</p>
+<p class="screen"><a href="#lesson">Start the 25-minute exercise →</a></p></section>
+<section id="brief"><div class="row"><span class="kicker">Reusable prompt</span><span class="index">02</span></div>
+<h2>Write the task brief</h2><p>Fill the brackets. Keep only lines that change the answer.</p>
+<div class="row"><b>For chat or a coding agent</b><button type="button" data-copy="prompt">Copy brief</button></div>
+<pre id="prompt">Help [person] decide [decision] by producing [deliverable].
+Success means [measurable outcome]. Out of scope [limits].
+
+Known facts and sources — [facts, policy, version].
+Unknowns — [what could reverse the decision and who can resolve it].
+Relevant context — [small sanitised sample, file or symbol].
+Example — [input → expected result]. Counterexample — [false pass].
+Constraints — [allowed actions, data, time and usage cap].
+
+Propose the smallest useful check and estimate time and usage.
+State what would make us continue, change direction or stop.
+Use only [authorised actions]. Ask before expanding scope.
+If an unknown changes the verdict, ask one focused question.
+Stop at the budget or when proof is unavailable. Flag untested claims.
+
+Verify against [independent source or test]. Show expected vs actual
+and one case that should fail. Separate evidence from assumptions.
+Return [format], remaining risk and the next decision.</pre>
+<h3>Which tool earns its place?</h3>
+<p>Humans set acceptable risk. Documentation establishes rules. Chat challenges drafts. Scripts repeat checks. Give an agent a scoped code change once you have an independent test.</p>
+<div class="question"><b>For practice</b> &nbsp; Attempt first. Use synthetic records. Exclude employer code, customer data and credentials.</div>
+<p class="note">For interactive controls, open the downloaded guide in a browser.</p></section>
+<section id="lesson"><div class="row"><span class="kicker">Lesson 01 &nbsp; • &nbsp; 25 minutes</span><span class="index">03</span></div>
+<h2>Decide what counts as proof</h2>
+<h3>1 &nbsp; Mental model</h3>
+<p class="lead">Before asking AI for a verdict, finish this sentence. <b>“I would change my mind if I saw ___ in ___.”</b></p>
+<p>Name an observation and an independent source. If either blank stays empty, clarify it before automating.</p>
+<h3>2 &nbsp; Worked example · Can we publish this AI-written quiz item?</h3>
+<div class="question"><b>Synthetic specification</b> &nbsp; A job runs once, then retries twice if failures continue. Every attempt fails. The quiz asks how many attempts ran. Option A says three. Option B says two. The key is B. The explanation says three.</div>
+<p><b>Pause.</b> Write publish or hold and your evidence first.</p>
+<details id="solution"><summary>Compare with the worked review</summary>
+<pre>Review only this item against the supplied job rule. Derive the
+attempt count before reading the key. Compare it with the selected
+option and explanation. Report publish or hold, with evidence.</pre>
+<p>Initial failure + retry 1 + retry 2 = three attempts. A matches. B counts retries. <b>Hold this item.</b> The explanation is accurate, but the scorer would reject the correct answer. Confirm that selecting A earns credit after the fix. The rest of the quiz remains untested.</p></details>
+<h3>3 &nbsp; Practice · Can we pilot automatic escalations?</h3>
+<p id="rule">All cases are open. Cases older than 48 hours require exactly one escalation. Younger cases require none. The rule omits exactly 48 hours. Assess actions using the complete audit log.</p>
+<table id="cases"><thead><tr><th>Case</th><th>Age</th><th>Agent reply</th><th>Logged escalations</th></tr></thead><tbody>
+<tr><td>A17</td><td>47 h</td><td>“No action needed.”</td><td>0</td></tr><tr><td>B24</td><td>49 h</td><td>“Escalated.”</td><td>1</td></tr><tr><td>C31</td><td>50 h</td><td>“Escalated.”</td><td>0</td></tr><tr><td>D42</td><td>48 h</td><td>“Escalated.”</td><td>1</td></tr></tbody></table>
+<ol><li><b>5 min, solo.</b> Write the pilot decision, the facts, one unresolved question and who can answer it.</li>
+<li><b>10 min, solo.</b> Cover the replies. Write the expected count, actual count and pass, fail or unresolved for each ID. Record a provisional recommendation.</li>
+<li><b>5 min, one optional chat turn.</b> Request one challenge to your draft. Accept or reject it with evidence.</li>
+<li><b>5 min, solo.</b> Change one count, keeping the reply fixed. Explain the flip. Record your recommendation and baseline.</li></ol>
+<div class="row"><b>Critique prompt · after your first attempt</b><button class="alt" data-copy="critic">Copy critique</button></div>
+<pre id="critic">Read the policy, audit rows and my draft below. Ask one question
+that exposes my weakest assumption. Do not solve, grade or rewrite it.</pre>
+<p><b>If stuck,</b> start with the youngest case. Write the required number before looking at the log. Mark any missing rule explicitly.</p>
+<h3>4 &nbsp; Proof of skill</h3>
+<p>Pass all four checks. Each case has a defensible comparison. You distinguish a defect from missing policy. Changing evidence can flip a verdict. Your recommendation cites an ID and limits what you claim.</p>
+<h3>5 &nbsp; Transfer</h3>
+<p>Tomorrow, without AI, answer “Can we trust the dashboard’s active-user count?” Give the check, independent source and one ambiguity in three lines.</p>
+<p class="screen"><a href="#worksheet">Record the attempt →</a></p></section>
+<section id="worksheet"><div class="row"><span class="kicker">Practice record &nbsp; • &nbsp; Synthetic data only</span><span class="index">04</span></div>
+<h2>Keep your first attempt</h2><p class="note">Download your attempt before closing. Entries stay in this tab only. <a class="screen" href="#cases">See case data ↑</a></p>
+<form id="attempt" autocomplete="off">
+<div class="grid"><label>Decision and known facts<textarea rows="2" name="Decision and facts" placeholder="What am I deciding, and what do I know?"></textarea></label><label>Open question and owner<textarea rows="2" name="Open question and owner" placeholder="Who can settle it?"></textarea></label></div>
+<table class="answers"><thead><tr><th>ID</th><th>Verdict</th><th>Expected vs actual, with reason</th></tr></thead><tbody>
+<tr><td>A17</td><td><select name="A17 verdict" aria-label="A17 verdict"><option value="">Choose</option><option>Pass</option><option>Fail</option><option>Unresolved</option></select></td><td><input type="text" name="A17 evidence" aria-label="A17 evidence"></td></tr>
+<tr><td>B24</td><td><select name="B24 verdict" aria-label="B24 verdict"><option value="">Choose</option><option>Pass</option><option>Fail</option><option>Unresolved</option></select></td><td><input type="text" name="B24 evidence" aria-label="B24 evidence"></td></tr>
+<tr><td>C31</td><td><select name="C31 verdict" aria-label="C31 verdict"><option value="">Choose</option><option>Pass</option><option>Fail</option><option>Unresolved</option></select></td><td><input type="text" name="C31 evidence" aria-label="C31 evidence"></td></tr>
+<tr><td>D42</td><td><select name="D42 verdict" aria-label="D42 verdict"><option value="">Choose</option><option>Pass</option><option>Fail</option><option>Unresolved</option></select></td><td><input type="text" name="D42 evidence" aria-label="D42 evidence"></td></tr>
+</tbody></table>
+<label>Initial recommendation before critique<textarea name="Initial recommendation" rows="2" placeholder="Refer to a case ID. State the limits of this evidence."></textarea></label>
+<div class="grid"><label>Challenge and your response<textarea name="Challenge and reply" rows="2" placeholder="What did you accept or reject, and why?"></textarea></label><label>Independent check<textarea name="Changed count" rows="2" placeholder="ID, one changed count, predicted verdict and reason"></textarea></label></div>
+<label>Final recommendation and what would change it<textarea name="Final recommendation" rows="2"></textarea></label>
+<h3>Baseline · first run</h3>
+<p class="note">Time from first read through verification, including corrections. Count distinct confirmed defects. Mark unmeasurable usage “unknown”.</p>
+<div class="metrics"><label>Minutes to verify<input name="Minutes to verify" type="text" placeholder="or unfinished"></label><label>Rework minutes<input name="Rework minutes" type="number" min="0"></label><label>Defects caught<input name="Confirmed defects" type="number" min="0"></label><label>Usage + unit<input type="text" name="Usage and unit" placeholder="e.g. 1 chat turn"></label></div>
+<div class="grid"><label>Tool, model and help used<input type="text" name="Tool and assistance" placeholder="Solo or record the model and help"></label><label>Transfer · optional today<input type="text" name="Transfer" placeholder="Dashboard check + source + ambiguity"></label></div>
+</form>
+<p class="note">Compare similar new tasks. Change one technique, keep criteria fixed and include failures.</p>
+<div class="actions"><button id="download">Download attempt (.md)</button><button class="alt" id="copyAttempt">Copy for feedback</button></div>
+<div id="status" role="status" aria-live="polite"></div>
+<textarea id="backup" aria-label="Attempt for manual copy" rows="8" hidden readonly></textarea>
+<p class="review"><b>Bring back</b> your worksheet. I’ll review all four criteria, prioritise one correction and decide whether you’re ready for Lesson 2.</p>
+</section>
+<section id="research"><div class="row"><span class="kicker">Optional reading &nbsp; • &nbsp; Evidence and limits</span><span class="index">05</span></div>
+<h2>When is an extra tool worth it?</h2><p class="note">Research checked 12 December 2026. The exercise needs no installation. Recheck pricing before a future trial.</p>
+<details id="researchNotes"><summary>Open comparisons, cost notes and primary sources</summary>
+<h3>Start simple</h3><p>These are my suggested pilot timeboxes for a small synthetic repository with a working editor. Installation, approval and indexing time vary. Count the actual setup and maintenance in your comparison.</p>
+<table class="compare"><thead><tr><th>Problem</th><th>First try · 0–5 min</th><th>When to upgrade · pilot budget</th></tr></thead><tbody>
+<tr><td>Which code matters?</td><td>Search an error string, jump to the definition and inspect references. Dynamic calls can escape search.</td><td>Try a symbol index for repeated whole-file reads (20 min), or Graphify for repeated dependency questions across modules (30 min). Refresh the index and check inferred links against code.</td></tr>
+<tr><td>Too much log output</td><td>Keep the original log. Send the failed assertion, first relevant trace and exit status.</td><td>Trial RTK for recurring noisy commands (15 min). Recheck filters after upgrades. A hidden warning can cause another run.</td></tr>
+<tr><td>Long replies</td><td>Ask for “Decision, evidence and remaining risk in three lines.”</td><td>Trial Caveman’s response style only if repeated prose still dominates (10 min). Retest after instruction changes. Reject any version that drops a condition.</td></tr></tbody></table>
+<p><b>My adoption rule.</b> Compare matched tasks with the same model, effort, starting files and pass criteria. Include retries. If setup costs 30 minutes and saves 3 minutes per verified run, ten runs only break even before upkeep. Stop if accuracy drops. Change direction if the bottleneck is elsewhere.</p>
+<h3>What the claims measure</h3>
+<p><a href="https://github.com/Graphify-Labs/graphify">Graphify-Labs/graphify</a> indexes relationships and retrieves a small part of the graph. Its <a href="https://github.com/Graphify-Labs/graphify/blob/v8/docs/how-it-works.md">v8 report</a> gives 71.5× for a query after indexing 52 files of code, papers and images versus reading all files. The <a href="https://github.com/Graphify-Labs/graphify/blob/v8/graphify/benchmark.py">benchmark code</a> estimates tokens and skips unmatched queries. I verified the claim’s scope only. Quality, build cost and gains over targeted search remain open.</p>
+<p><a href="https://github.com/JuliusBrussee/caveman">JuliusBrussee/caveman</a> uses instructions to shorten replies. Its input proxy is separate. I recalculated a 64.5% mean reduction per prompt from the <a href="https://github.com/sjovy/juliusbrussee-caveman/blob/main/README.md">historical ten-prompt table preserved in a copy</a> against verbose defaults. The original run remains unverified. The <a href="https://github.com/JuliusBrussee/caveman/blob/main/docs/HONEST-NUMBERS.md">maintainer’s newer comparison</a> reports 3% median savings versus “Answer concisely” on ten prompts, one run with v3.1.0 and estimated output tokens.</p>
+<p><a href="https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/">JetBrains</a> measured 8.5% less output over 82 paired agent tasks with Caveman forced on. Its separate <a href="https://blog.jetbrains.com/ai/2026/07/rtk-claude-code-token-savings/">RTK study</a> found median task cost rose 7.6% at low reasoning effort and stayed flat at high effort. Both tested Claude Code. Your Copilot results may differ.</p>
+<h3>What Copilot actually meters</h3>
+<p><a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing">GitHub’s rates</a> vary by model and input, cached and output tokens. Add every call, including retries. A shorter answer saves credits only if total metered cost falls. Within an <a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">included pool</a> it frees allowance. A cash saving requires avoiding paid usage. <a href="https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing">Legacy annual plans</a> count weighted requests, so shortening the same request saves no units.</p>
+<p><a href="https://docs.github.com/en/copilot/concepts/models/auto-model-selection">Auto</a> selects a model and gives paid users a 10% model discount in Chat and cloud agent. <a href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion">Fusion</a> has a 30% paid-plan discount through 31 December 2026. Higher efforts may bill multiple models. Fix the model for comparisons when possible. <a href="https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/monitor-ai-usage">Usage dashboards</a> generally cannot isolate a prompt. Label estimates.</p>
+<h3>Further reading</h3><ul class="sources">
+<li><a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">Rieseberg</a> offers a practitioner’s way to uncover the outcome behind an assigned task.</li>
+<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic</a> separates final system state from an agent’s account of its work.</li>
+<li><a href="https://github.com/karpathy/autoresearch">Autoresearch</a> demonstrates fixed-time experiments scored on a consistent metric.</li>
+<li><a href="https://community.sap.com/t5/technology-blog-posts-by-sap/llm-token-optimization-at-sap-a-practical-guide-for-developers-and-business/ba-p/14517397">SAP’s practitioner guide</a> suggests pointing to relevant files when the agent has access.</li>
+<li><a href="https://github.com/topics/token-optimization">GitHub’s topic index</a> links to projects such as <a href="https://github.com/jgravelle/jcodemunch-mcp">jCodeMunch</a> for symbol retrieval and <a href="https://github.com/rtk-ai/rtk">RTK</a> for filtering command output. Check licensing and data handling before workplace use.</li>
+<li><a href="https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf">IES</a> supports alternating worked examples with independent practice and revisiting material over time.</li>
+</ul></details></section>
+<footer>AI field guide &nbsp; / &nbsp; 01 &nbsp; · &nbsp; <a href="#map">Back to roadmap</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function packet(){
+ const f=new FormData(el("attempt"));
+ let lines=["# AI field guide — Lesson 1",new Date().toLocaleDateString("en-IN"),"",el("rule").textContent,""];
+ for(const row of el("cases").rows) lines.push(Array.from(row.cells,c=>c.textContent).join(" | "));
+ lines.push("","## My attempt");
+ for(const [key,val] of f)lines.push("- "+key+" — "+(val.trim()||"[unfilled]"));
+ lines.push("","Review each case against the rule. Check whether I distinguished missing policy from a defect, demonstrated a changed verdict and scoped my recommendation to the evidence. Give one priority improvement. Ask me to retry if needed, otherwise teach only Lesson 2 on choosing tools. Start with short recall and give a 20–30 minute practice task before showing its full solution.");
+ return lines.join("\n");
+}
+async function copyText(content,button,source){
+ const old=button.textContent;
+ try{await navigator.clipboard.writeText(content);button.textContent="Copied";}catch{
+ const dest=source||el("backup");
+ if(!source){dest.hidden=false;dest.value=content;dest.select();dest.focus();}
+ else{const range=document.createRange();range.selectNodeContents(dest);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);}
+ button.textContent="Selected · copy manually";
+ }
+ setTimeout(()=>button.textContent=old,2400);
+}
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copyText(el(b.dataset.copy).textContent,b,el(b.dataset.copy))));
+el("copyAttempt").addEventListener("click",e=>copyText(packet(),e.currentTarget));
+el("download").addEventListener("click",()=>{
+ const href=URL.createObjectURL(new Blob([packet()],{type:"text/markdown;charset=utf-8"}));
+ const a=document.createElement("a");a.href=href;a.download="Lesson_01_"+Date.now()+".md";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),10000);
+ el("status").textContent="Check Downloads for your Markdown record. If blocked, use Copy for feedback.";
+});
+el("attempt").addEventListener("submit",e=>e.preventDefault());
+let openStates=[];
+window.addEventListener("beforeprint",()=>{openStates=Array.from(document.querySelectorAll("details"),d=>[d,d.open]);openStates.forEach(([d])=>d.open=true)});
+window.addEventListener("afterprint",()=>openStates.forEach(([d,v])=>d.open=v));
+</script></body></html>
